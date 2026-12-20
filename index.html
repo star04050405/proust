@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>proust. 教我读懂《追忆似水年华》</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Noto Serif SC",serif;background:#F7F1E5;color:#2E2420;line-height:2.05;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 90px}
+.hero{padding:48px 0 14px;text-align:center}
+.made{width:66px;height:56px;margin:0 auto 12px;background:linear-gradient(150deg,#D9A25F,#A96B32);border-radius:10px 10px 26px 26px/10px 10px 34px 34px;box-shadow:0 0 0 7px #EFE3CE,0 0 0 8px #DCCBA8;position:relative}
+.made::after{content:"";position:absolute;inset:6px 6px auto 6px;height:5px;border-radius:99px;background:repeating-linear-gradient(90deg,#B8803E 0 5px,transparent 5px 9px);opacity:.75}
+.spot{font-size:.6rem;letter-spacing:.36em;color:#9C7B4E;font-family:Courier New,monospace}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 0}
+h1 b{color:#7A2E3A}
+.title{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.05rem;color:#7A2E3A;margin-top:6px}
+.sub{font-size:.76rem;color:#8A7A64}
+.div{width:56px;height:2px;background:#7A2E3A;margin:14px auto 0}
+.stats{display:flex;justify-content:center;gap:24px;margin-top:10px}
+.bdit .v{font-size:1.25rem;color:#7A2E3A;font-weight:800}
+.bdit .k{font-size:.55rem;color:#A08F72;letter-spacing:.18em}
+h2.sec{font-size:1.05rem;font-weight:800;margin:34px 0 4px;letter-spacing:-.01em}
+h2.sec span{color:#B98F4E;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;margin-right:8px}
+.note{font-size:.72rem;color:#8A7A64;margin-bottom:12px}
+/* 急救包 */
+.resc{display:flex;flex-direction:column;gap:10px}
+.rc{background:#FFFDF7;border:1.5px solid #EADFC8;border-radius:16px;padding:14px 16px}
+.rc h3{font-size:.9rem;font-weight:800;color:#7A2E3A}
+.rc h3::before{content:"💊 ";font-size:.8rem}
+.rc p{font-size:.78rem;color:#5E5140;margin-top:4px}
+/* 读法 */
+.how{display:flex;flex-direction:column;gap:10px}
+.hc{background:linear-gradient(160deg,#FFFDF7,#F6EEDD);border:1.5px solid #E0D2B0;border-radius:16px;padding:14px 16px}
+.hc .num{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.1rem;color:#B98F4E;font-weight:600}
+.hc h3{font-size:.9rem;font-weight:800;display:inline;margin-left:4px}
+.hc p{font-size:.78rem;color:#5E5140;margin-top:5px}
+/* 七卷 */
+.vols{display:flex;flex-direction:column;gap:11px}
+.vc{background:#FFFDF7;border:1.5px solid #EADFC8;border-radius:18px;padding:16px 17px;cursor:pointer;transition:.2s;position:relative}
+.vc:active{transform:scale(.988)}
+.vc .top{display:flex;align-items:baseline;gap:10px}
+.vc .no{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.5rem;color:#D9C9A6;font-weight:600;min-width:26px}
+.vc.read .no{color:#B98F4E}
+.vc .tt{flex:1}
+.vc h3{font-size:.98rem;font-weight:800}
+.vc .fr{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:.72rem;color:#9C7B4E}
+.vc .y{font-size:.6rem;color:#B0A184;font-family:Courier New,monospace;letter-spacing:.08em;white-space:nowrap}
+.vc p{font-size:.79rem;color:#5E5140;margin-top:7px}
+.vc .k{font-size:.62rem;color:#A08F72;margin-top:6px}
+.vc .k b{color:#B98F4E;font-weight:700}
+.vc .rd{position:absolute;top:12px;right:14px;font-size:.64rem;font-weight:800;color:#B0A184;border:1.5px solid #E0D2B0;background:transparent;border-radius:99px;padding:4px 11px;font-family:inherit;cursor:pointer}
+.vc.read .rd{background:#7A2E3A;color:#F7F1E5;border-color:#7A2E3A}
+/* 人物 */
+.ppl{display:flex;flex-direction:column;gap:9px}
+.pc{background:#FFFDF7;border:1.5px solid #EADFC8;border-radius:15px;padding:13px 15px}
+.pc h3{font-size:.86rem;font-weight:800}
+.pc h3 small{font-size:.62rem;color:#9C7B4E;font-weight:700;margin-left:7px;letter-spacing:.06em}
+.pc p{font-size:.76rem;color:#5E5140;margin-top:3px}
+/* 金句 */
+.qs{display:flex;flex-direction:column;gap:11px}
+.qc{border-left:3px solid #B98F4E;background:#FFFDF7;border-radius:0 15px 15px 0;padding:13px 15px}
+.qc .q{font-size:.88rem;color:#4A3B2E;font-weight:700;line-height:2.0}
+.qc .s{font-size:.62rem;color:#A08F72;margin-top:5px;font-family:Courier New,monospace;letter-spacing:.06em}
+/* 玛德莱娜互动 */
+.mad{background:linear-gradient(160deg,#FBF3E2,#F3E8D2);border:2px solid #D9A25F;border-radius:20px;padding:20px 20px;margin-top:14px}
+.mad h3{font-size:1rem;font-weight:800;color:#7A2E3A}
+.mad .lead{font-size:.8rem;color:#6E5A40;margin:6px 0 12px}
+.mad input,.mad textarea{width:100%;font-family:inherit;font-size:16px;border:1.5px solid #DCCBA8;border-radius:11px;padding:10px 13px;margin-bottom:9px;background:#FFFDF7;outline:none;line-height:1.9}
+.mad textarea{min-height:56px;resize:none}
+.mad input:focus,.mad textarea:focus{border-color:#B98F4E}
+.mad .saveb{width:100%;border:none;background:#7A2E3A;color:#F7F1E5;font-family:inherit;font-size:.82rem;font-weight:800;border-radius:99px;padding:13px;cursor:pointer}
+.mad .saved{display:none;margin-top:10px;font-size:.78rem;color:#7A2E3A;font-weight:700;text-align:center}
+.mad.done .saved{display:block}
+.mad .mom{background:#FFFDF7;border-radius:12px;padding:11px 13px;margin-top:10px;font-size:.78rem;color:#5E5140}
+/* 结业章 */
+#stamp{display:none;text-align:center;margin-top:30px;padding:30px 20px;background:linear-gradient(135deg,#EFE3CE,#F7F1E5);border:2px solid #7A2E3A;border-radius:20px}
+#stamp .g1{font-size:.6rem;color:#9C7B4E;font-family:Courier New,monospace;letter-spacing:.3em}
+#stamp p{font-size:1.2rem;font-weight:800;color:#7A2E3A;margin:10px 0 4px}
+#stamp .g2{font-size:.72rem;color:#6E5A40}
+.foot{text-align:center;padding:24px 0 0;border-top:1px solid #EADFC8;margin-top:30px}
+.foot p{font-size:.58rem;color:#A08F72;line-height:2.1}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(12px);background:#7A2E3A;color:#F7F1E5;font-size:.74rem;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99;box-shadow:0 6px 18px rgba(122,46,58,.3)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="hero">
+  <div class="made"></div>
+  <div class="spot">HOW TO READ PROUST · 阅读急救站</div>
+  <h1>proust<b>.</b> 教我读懂</h1>
+  <div class="title">À la recherche du temps perdu</div>
+  <div class="sub">《追忆似水年华》· 马塞尔·普鲁斯特 · 七卷 200 万字</div>
+  <div class="div"></div>
+  <div class="stats">
+   <div class="bdit"><div class="v" id="vr">0</div><div class="k">已读卷</div></div>
+   <div class="bdit"><div class="v">7</div><div class="k">卷</div></div>
+   <div class="bdit"><div class="v" id="mm">0</div><div class="k">玛德莱娜时刻</div></div>
+  </div>
+ </header>
+
+ <h2 class="sec"><span>Rescue</span>为什么难懂 · 四个急救包</h2>
+ <div class="note">难懂是真的，但每一条难，都有解法。</div>
+ <div class="resc" id="resc"></div>
+
+ <h2 class="sec"><span>Method</span>怎么读 · 四条心法</h2>
+ <div class="how" id="how"></div>
+
+ <h2 class="sec"><span>Seven Volumes</span>七卷地图 · 读完点亮</h2>
+ <div class="note">点击右上角「标记」，读完一卷点亮一卷。</div>
+ <div class="vols" id="vols"></div>
+
+ <h2 class="sec"><span>People</span>人物谱 · 九个主角</h2>
+ <div class="note">头衔随婚嫁而变，迷路就回来查一眼。</div>
+ <div class="ppl" id="ppl"></div>
+
+ <h2 class="sec"><span>Quotes</span>金句墙 · 先尝后读</h2>
+ <div class="qs" id="qs"></div>
+
+ <h2 class="sec"><span>Madeleine</span>你的玛德莱娜时刻</h2>
+ <div class="mad" id="mad">
+  <h3>🍰 亲测普鲁斯特效应</h3>
+  <div class="lead">是否有一个味道或气味，瞬间把你扔回了某个下午？一杯热可可、外婆的洗衣皂、雨后的操场、医院走廊的消毒水……写下它。写完你会发现：你刚刚亲身体验了这 200 万字的核心机制。</div>
+  <input id="mWhat" placeholder="那个味道/气味是——">
+  <textarea id="mBack" placeholder="它把你扔回了哪一刻？（当时的下午、当时的人、当时的光线）"></textarea>
+  <button class="saveb" onclick="saveMad()">收下这块小蛋糕</button>
+  <div class="saved">✓ 这就是「不自主记忆」——全书的引擎，你已经发动过它了</div>
+  <div id="momList"></div>
+ </div>
+
+ <div id="stamp"><div class="g1">TEMPS RETROUVÉ · 时间的收藏家</div><p>七卷已读 · 重现的时光</p><div class="g2">真正的旅行不是去新地方，是拥有新眼睛。<br>你已经读完——现在，去写你自己的记忆。</div></div>
+
+ <div class="foot">
+  <p>proust. 教我读懂《追忆似水年华》 · 七卷地图 + 人物谱 + 金句墙 + 玛德莱娜互动<br>金句为通行中译意译 · 逐卷点亮 · 数据保存在本机</p>
+ </div>
+</div>
+<div id="toast"></div>
+<script src="data.js"></script>
+<script>
+var KEY='proust_v1';
+var D={};
+try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+if(!D.read)D.read=[];if(!D.mom)D.mom=[];
+function $(i){return document.getElementById(i)}
+function save(){localStorage.setItem(KEY,JSON.stringify(D))}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1600)}
+function counts(){
+ $('vr').textContent=D.read.length;
+ $('mm').textContent=D.mom.length;
+ $('stamp').style.display=D.read.length>=7?'block':'none';
+}
+/* 急救包 */
+$('resc').innerHTML=DATA.why.map(function(w){return '<div class="rc"><h3>'+w.k+'</h3><p>'+w.x+'</p></div>'}).join('');
+/* 读法 */
+$('how').innerHTML=DATA.how.map(function(h,i){return '<div class="hc"><span class="num">N°'+(i+1)+'</span><h3>'+h.k+'</h3><p>'+h.x+'</p></div>'}).join('');
+/* 七卷 */
+function renderVols(){
+ var v=$('vols');v.innerHTML='';
+ DATA.vols.forEach(function(V,i){
+  var rd=D.read.indexOf(i)>=0;
+  var d=document.createElement('div');d.className='vc'+(rd?' read':'');
+  d.innerHTML='<div class="top"><span class="no">'+V.no+'</span><div class="tt"><h3>'+V.t+'</h3><div class="fr">'+V.fr+'</div></div><span class="y">'+V.y+'</span></div><p>'+V.x+'</p><div class="k">锚点：<b>'+V.k+'</b></div><button class="rd">'+(rd?'✓ 已读':'标记已读')+'</button>';
+  d.querySelector('.rd').onclick=function(e){
+   e.stopPropagation();
+   var ix=D.read.indexOf(i);
+   if(ix>=0){D.read.splice(ix,1);toast('已取消')}else{D.read.push(i);toast('✓ 第 '+V.no+' 卷读完 · '+V.t)}
+   save();renderVols();counts();
+  };
+  v.appendChild(d);
+ });
+}
+/* 人物 */
+$('ppl').innerHTML=DATA.people.map(function(p){return '<div class="pc"><h3>'+p.n+'<small>'+p.r+'</small></h3><p>'+p.x+'</p></div>'}).join('');
+/* 金句 */
+$('qs').innerHTML=DATA.quotes.map(function(q){return '<div class="qc"><div class="q">“'+q.q+'”</div><div class="s">'+q.s+'</div></div>'}).join('')+DATA.sound.map(function(q){return '<div class="qc" style="border-left-color:#D9C9A6"><div class="q" style="font-weight:700">“'+q.q+'”</div><div class="s">'+q.s+'</div></div>'}).join('');
+/* 玛德莱娜 */
+function renderMom(){
+ var box=$('mad');
+ if(D.mom.length){box.classList.add('done');$('momList').innerHTML=D.mom.map(function(m,i){return '<div class="mom"><b>🍰 '+m.w+'</b><br>'+m.b+'<br><button class="rd" style="position:static;margin-top:7px" data-i="'+i+'">删除</button></div>'}).join('');
+ $('momList').querySelectorAll('.rd').forEach(function(b){b.onclick=function(){D.mom.splice(+b.getAttribute('data-i'),1);save();renderMom();counts()}});}
+ else{box.classList.remove('done');$('momList').innerHTML=''}
+}
+function saveMad(){
+ var w=$('mWhat').value.trim(),b=$('mBack').value.trim();
+ if(!w){toast('先写下那个味道');return}
+ if(!b){toast('它把你扔回了哪一刻？');return}
+ D.mom.push({w:w,b:b});save();
+ $('mWhat').value='';$('mBack').value='';
+ renderMom();counts();
+ toast('🍰 小蛋糕收下了 · 欢迎来到普鲁斯特的世界');
+}
+renderVols();renderMom();counts();
+</script>
+</body>
+</html>
